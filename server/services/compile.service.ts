@@ -67,7 +67,9 @@ export class CompileService {
       // --memory 512m: batasi alokasi RAM maksimal 512MB
       // -e ENTRY_FILE: beritahu entrypoint.sh berkas mana yang dikompilasi
       // -v: mount direktori temporer sebagai workspace
-      const dockerCmd = `docker run --rm --user root --network none --memory 512m -e ENTRY_FILE="${entryFile}" -v "${tmpDir}:/workspace" scribetex-compiler`;
+      const compilerImage =
+        process.env.LATEX_COMPILER_IMAGE || "scribetex-compiler";
+      const dockerCmd = `docker run --rm --user root --network none --memory 512m -e ENTRY_FILE="${entryFile}" -v "${tmpDir}:/workspace" ${compilerImage}`;
 
       try {
         await execAsync(dockerCmd, { timeout: 60000 }); // timeout 60 detik
