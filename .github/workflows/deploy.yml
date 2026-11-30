@@ -94,7 +94,7 @@ jobs:
           port: 22
           script: |
             set -euo pipefail
-            sudo /usr/local/sbin/deploy-scribetex "${{ needs.build-and-push-docker.outputs.image_tag }}"
+            printf '%s\n' "${{ secrets.GITHUB_TOKEN }}" | sudo /usr/local/sbin/deploy-scribetex "${{ needs.build-and-push-docker.outputs.image_tag }}" "${{ github.actor }}"
 
   deployment-summary:
     name: CI/CD Summary Report
