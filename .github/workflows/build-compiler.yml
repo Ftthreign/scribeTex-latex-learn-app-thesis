@@ -3,7 +3,7 @@ name: Build & Push LaTeX Compiler Image
 on:
   push:
     branches:
-      - main
+      - master
       - develop-sprint-6
     paths:
       - 'docker/**'
